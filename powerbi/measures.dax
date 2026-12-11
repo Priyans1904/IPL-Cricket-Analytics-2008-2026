@@ -1,0 +1,62 @@
+-- Create each measure on the indicated table. Regulation-only player KPIs.
+Total Matches = DISTINCTCOUNT(matches[match_id])
+
+Regulation Runs =
+CALCULATE(SUM(deliveries[total_runs]), deliveries[super_over] = 0)
+
+Batter Runs =
+CALCULATE(SUM(deliveries[batter_runs]), deliveries[super_over] = 0)
+
+Balls Faced =
+CALCULATE(SUM(deliveries[batter_ball]), deliveries[super_over] = 0)
+
+Strike Rate = DIVIDE(100 * [Batter Runs], [Balls Faced])
+
+Dismissals =
+VAR SelectedBatters = VALUES(Batter[player])
+RETURN CALCULATE(
+    SUM(wickets[dismissal]),
+    REMOVEFILTERS(Batter),
+    deliveries[super_over] = 0,
+    TREATAS(SelectedBatters, wickets[player_out])
+)
+
+Batting Average = DIVIDE([Batter Runs], [Dismissals])
+
+Fours = CALCULATE(SUM(deliveries[boundary_four]), deliveries[super_over] = 0)
+
+Sixes = CALCULATE(SUM(deliveries[boundary_six]), deliveries[super_over] = 0)
+
+Legal Balls = CALCULATE(SUM(deliveries[legal_ball]), deliveries[super_over] = 0)
+
+Bowler Runs = CALCULATE(SUM(deliveries[bowler_runs]), deliveries[super_over] = 0)
+
+Economy = DIVIDE(6 * [Bowler Runs], [Legal Balls])
+
+Bowler Wickets =
+CALCULATE(SUM(wickets[bowler_wicket]), deliveries[super_over] = 0)
+
+Death Runs =
+CALCULATE([Batter Runs], deliveries[over] >= 16, deliveries[over] <= 20)
+
+Death Balls =
+CALCULATE([Balls Faced], deliveries[over] >= 16, deliveries[over] <= 20)
+
+Death Strike Rate = DIVIDE(100 * [Death Runs], [Death Balls])
+
+Decided Matches = CALCULATE([Total Matches], NOT ISBLANK(matches[winner]))
+
+Toss Winner Wins =
+CALCULATE(COUNTROWS(matches), FILTER(matches, NOT ISBLANK(matches[winner]) && matches[toss_winner] = matches[winner]))
+
+Toss Win Percent =
+DIVIDE([Toss Winner Wins], CALCULATE([Total Matches], NOT ISBLANK(matches[winner]), NOT ISBLANK(matches[toss_winner])))
+
+Team Matches = COUNTROWS(TeamMatch)
+
+Team Decided = CALCULATE(COUNTROWS(TeamMatch), NOT ISBLANK(TeamMatch[winner]))
+
+Team Wins =
+COUNTROWS(FILTER(TeamMatch, NOT ISBLANK(TeamMatch[winner]) && TeamMatch[team] = TeamMatch[winner]))
+
+Team Win Percent = DIVIDE([Team Wins], [Team Decided])

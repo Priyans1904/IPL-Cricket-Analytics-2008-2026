@@ -1,0 +1,14 @@
+{
+  "raw_dir": "data/raw",
+  "processed_dir": "data/processed",
+  "final_dir": "data/final",
+  "report_dir": "reports/generated",
+  "season_start": 2008,
+  "season_end": 2026,
+  "team_aliases": {
+    "Delhi Daredevils": "Delhi Capitals",
+    "Kings XI Punjab": "Punjab Kings",
+    "Royal Challengers Bangalore": "Royal Challengers Bengaluru"
+  },
+  "player_aliases": {}
+}

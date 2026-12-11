@@ -1,0 +1,8 @@
+{
+  "ipl_json.zip": {
+    "source": "https://cricsheet.org/downloads/ipl_json.zip",
+    "downloaded_at": "2026-12-06",
+    "sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+    "license": "Open Data Commons Attribution License 1.0; see LICENSE.txt within archive and https://cricsheet.org/licensing/"
+  }
+}
